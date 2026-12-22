@@ -13,6 +13,12 @@ updates:
       - dependency-name: github.com/hashicorp/terraform-plugin-sdk/v2
       - dependency-name: github.com/hashicorp/terraform-plugin-go
       - dependency-name: github.com/hashicorp/terraform-plugin-framework
+      # Kubernetes 0.38 needs a controller-runtime built for it: 0.25.x
+      # still uses structured-merge-diff v6, and its fake client doesn't
+      # compile against k8s 0.38 (v7). Remove this once a controller-runtime
+      # release supports 0.38.
+      - dependency-name: k8s.io/*
+        versions: ['>= 0.38.0']
     groups:
       # Bumped together with TERRAFORM_PROVIDER_VERSION and `make generate`.
       terraform-provider:
